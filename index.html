@@ -1,0 +1,282 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tienda One‑Page — Álvaro</title>
+  <meta name="description" content="Página de ejemplo: tienda one-page moderna, responsive y sin dependencias." />  <!-- Estilos integrados para que funcione como un único archivo -->  <style>
+    :root{
+      --bg:#0f1724; /* fondo oscuro */
+      --card:#0b1220;
+      --accent:#00ff99; /* verde neón */
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#071025);color:#e6eef6}
+    a{color:inherit;text-decoration:none}
+
+    /* NAV */
+    header{position:sticky;top:0;backdrop-filter: blur(6px);background:linear-gradient(90deg, rgba(11,18,32,0.6), rgba(11,18,32,0.3));border-bottom:1px solid rgba(255,255,255,0.03);z-index:40}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#29d4ff);display:grid;place-items:center;color:#072129;font-weight:700}
+    .nav-links{display:flex;gap:10px}
+    .nav-links a{padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:600}
+    .nav-links a:hover{background:var(--glass);color:var(--accent)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#022024;padding:10px 14px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* SHOP */
+    section{padding:48px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.03)}
+    .product-img{height:160px;border-radius:10px;background:linear-gradient(135deg,#08202a,#081225);display:grid;place-items:center;color:var(--muted);font-size:18px}
+    .price{font-size:18px;font-weight:800;color:var(--accent)}
+    .small{color:var(--muted);font-size:13px}
+
+    /* ABOUT / CONTACT */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+    /* FOOTER */
+    footer{padding:20px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)}
+
+    /* Responsive */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr 320px}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.nav-links{display:none}.container{padding:18px}}
+
+    /* carrito modal */
+    .modal{position:fixed;right:20px;bottom:20px;background:linear-gradient(180deg,#061826,#071233);border:1px solid rgba(255,255,255,0.04);padding:14px;border-radius:12px;min-width:260px;box-shadow:0 8px 30px rgba(0,0,0,0.6);display:none}
+    .modal.open{display:block}
+    .cart-item{display:flex;justify-content:space-between;margin:8px 0}
+
+    /* utility */
+    .muted{color:var(--muted)}
+    .center{display:grid;place-items:center}
+  </style></head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">A</div>
+          <div>
+            <div style="font-weight:800">Álvaro Tienda</div>
+            <div class="small">Productos — Reventa & Diseño</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Inicio</a>
+          <a href="#shop">Tienda</a>
+          <a href="#about">Sobre mí</a>
+          <a href="#contact">Contacto</a>
+          <a id="open-cart" href="#" title="Abrir carrito">Carrito (0)</a>
+        </div>
+      </nav>
+    </div>
+  </header>  <main class="container">
+    <!-- HERO / INICIO -->
+    <section id="home" class="hero">
+      <div>
+        <h1>Bienvenido a tu tienda one‑page</h1>
+        <p>Diseñada para empezar a vender rápido: secciones claras, botones que llevan a otras partes de la página y un carrito básico para practicar.</p>
+        <div class="cta-row">
+          <button class="btn" onclick="scrollToSection('shop')">Ver productos</button>
+          <button class="btn ghost" onclick="scrollToSection('contact')">Contactar</button>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Tip: puedes editar los productos en la sección de tienda del código.</div>
+      </div><aside class="center" style="gap:12px">
+    <div style="background:linear-gradient(135deg,#071226,#092a2a);padding:16px;border-radius:12px;text-align:center;min-width:260px">
+      <div style="font-weight:800;font-size:18px">Oferta del día</div>
+      <div style="font-size:28px;margin:10px 0;color:var(--accent)">Pack 3x Fundas — 9,99€</div>
+      <button class="btn" onclick="addToCart({id:'pack1',name:'Pack 3x Fundas',price:9.99})">Comprar</button>
+    </div>
+  </aside>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <h2>Tienda</h2>
+  <p class="muted">Productos listados como ejemplo — sustituye por los tuyos.</p>
+  <div class="grid" id="products">
+    <!-- Productos generados por JS al cargar la página. -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>Sobre mí</h2>
+  <div class="two-col">
+    <div>
+      <p>Hola, soy Álvaro. Esta página es una plantilla para que empieces a vender sin depender de plataformas externas. Aprende, cambia los textos y sube tus imágenes.</p>
+      <ul>
+        <li class="small">Sin servidor: solo HTML, CSS y JS (cliente).</li>
+        <li class="small">Perfecto para subir a GitHub Pages o Netlify.</li>
+        <li class="small">Modifica los productos directamente en el bloque <code>catalog</code> dentro del script.</li>
+      </ul>
+    </div>
+    <div>
+      <div style="background:var(--card);padding:12px;border-radius:10px">
+        <div style="font-weight:700">Estadísticas (ejemplo)</div>
+        <div style="margin-top:10px" class="small">Visitas: 0</div>
+        <div class="small">Ventas: 0</div>
+        <div class="small">Saldo: 0€</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contacto</h2>
+  <p class="muted">Deja tu mensaje y te explico cómo subir la web a internet.</p>
+  <form id="contact-form" onsubmit="event.preventDefault();sendMessage();">
+    <div style="display:grid;gap:8px;max-width:520px">
+      <input id="name" placeholder="Tu nombre" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+      <input id="email" placeholder="Tu email" type="email" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+      <textarea id="msg" placeholder="Tu mensaje" rows="5" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit"></textarea>
+      <div style="display:flex;gap:8px">
+        <button class="btn" type="submit">Enviar</button>
+        <button class="btn ghost" type="button" onclick="scrollToSection('shop')">Ver productos</button>
+      </div>
+      <div id="form-feedback" class="small muted"></div>
+    </div>
+  </form>
+</section>
+
+<footer>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="small">© Álvaro — Tienda Demo</div>
+    <div class="small">Hecho con ❤️ — Edita este archivo para personalizarlo</div>
+  </div>
+</footer>
+
+  </main>  <!-- Modal carrito -->  <div id="cart" class="modal" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Carrito</strong>
+      <button onclick="toggleCart()" style="background:none;border:none;color:var(--muted);cursor:pointer">Cerrar</button>
+    </div>
+    <div id="cart-items" style="margin-top:8px"></div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <div class="small muted">Total: <span id="cart-total">0.00€</span></div>
+      <button class="btn" onclick="checkout()">Pagar (simulado)</button>
+    </div>
+  </div>  <!-- Script: productos, navegación y carrito basico -->  <script>
+    // Catálogo de ejemplo: modifica, añade o quita productos.
+    const catalog = [
+      {id:'p1',name:'Funda minimal',price:4.99,desc:'Funda resistente, diseño minimal.'},
+      {id:'p2',name:'Pegatina neon',price:1.99,desc:'Pegatina para portátil o móvil.'},
+      {id:'p3',name:'Llavero USB',price:7.99,desc:'Llavero con memoria integrada.'},
+      {id:'p4',name:'Camiseta street',price:12.99,desc:'Camiseta algodón, talla única.'},
+      {id:'p5',name:'Gorra snapback',price:10.5,desc:'Gorra negra con logo.'},
+      {id:'p6',name:'Pack regalo',price:19.99,desc:'Pack combinado: funda + pegatina + llavero.'}
+    ];
+
+    const productsEl = document.getElementById('products');
+    const cartEl = document.getElementById('cart');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const openCartLink = document.getElementById('open-cart');
+
+    // Carrito simple en memoria
+    let cart = JSON.parse(localStorage.getItem('demo_cart')||'[]');
+
+    function renderProducts(){
+      productsEl.innerHTML = '';
+      catalog.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <div class="product-img">Imagen<br><span class="small">${p.name}</span></div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">${p.name}</div>
+              <div class="small">${p.desc}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">${p.price.toFixed(2)}€</div>
+              <button class="btn" style="margin-top:8px" onclick='addToCart(${JSON.stringify(p)})'>Comprar</button>
+            </div>
+          </div>`;
+        productsEl.appendChild(card);
+      })
+    }
+
+    function saveCart(){
+      localStorage.setItem('demo_cart',JSON.stringify(cart));
+      updateCartLink();
+    }
+
+    function updateCartLink(){
+      openCartLink.textContent = Carrito (${cart.reduce((s,i)=>s+i.qty,0)});
+    }
+
+    function addToCart(product){
+      const exists = cart.find(i=>i.id===product.id);
+      if(exists) exists.qty += 1; else cart.push({id:product.id,name:product.name,price:product.price,qty:1});
+      saveCart();
+      // animación breve
+      openCartLink.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:220});
+    }
+
+    function renderCart(){
+      cartItemsEl.innerHTML = '';
+      if(cart.length===0){cartItemsEl.innerHTML='<div class="small muted">Carrito vacío</div>';cartTotalEl.textContent='0.00€';return}
+      let total=0;
+      cart.forEach(item=>{
+        total += item.price*item.qty;
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = <div>${item.name} x${item.qty}</div><div class="small">${(item.price*item.qty).toFixed(2)}€</div>;
+        cartItemsEl.appendChild(row);
+      })
+      cartTotalEl.textContent = total.toFixed(2)+"€";
+    }
+
+    function toggleCart(){
+      cartEl.classList.toggle('open');
+      renderCart();
+    }
+
+    function checkout(){
+      if(cart.length===0){alert('El carrito está vacío.');return}
+      // simulación de pago
+      alert('Pago simulado: gracias por la compra.\nEsto es solo un demo.');
+      cart = [];
+      saveCart();
+      renderCart();
+      toggleCart();
+    }
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // Enviar mensaje (simulado) — puedes conectar esto a un servicio real si quieres
+    function sendMessage(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      document.getElementById('form-feedback').textContent = 'Mensaje enviado (simulado). Te respondo en breve.';
+      // limpia el form
+      document.getElementById('contact-form').reset();
+    }
+
+    // Inicialización
+    renderProducts();
+    updateCartLink();
+
+    // abrir carrito con el enlace del header
+    openCartLink.addEventListener('click',function(e){e.preventDefault();toggleCart()});
+
+  </script></body>
+</html>
